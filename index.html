@@ -57,6 +57,20 @@
       }
     })();
   </script>
+  <!-- Initial Theme Resolution (Device theme by default unless explicitly overridden) -->
+  <script>
+    (function () {
+      try {
+        var manual = localStorage.getItem('orbitx-theme-manual') === '1';
+        var saved = localStorage.getItem('orbitx-theme');
+        var deviceLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var initialTheme = manual && (saved === 'light' || saved === 'dark')
+          ? saved
+          : (deviceLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', initialTheme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>

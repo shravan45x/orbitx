@@ -43,11 +43,12 @@
     outline-offset: 4px;
 }
 
-.orbitx-footer__logo-img {
-    height: 52px;
-    width: auto;
+.orbitx-footer__logo-slot {
+    width: 118px;
+    height: 78px;
     display: block;
-    object-fit: contain;
+    position: relative;
+    flex-shrink: 0;
 }
 
 .orbitx-footer__philosophy {

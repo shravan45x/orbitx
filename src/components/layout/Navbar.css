@@ -42,11 +42,12 @@
   pointer-events: none;
 }
 
-.navbar-logo-img {
+.navbar-logo-slot {
+  width: 82px;
   height: 52px;
-  width: auto;
-  object-fit: contain;
   display: block;
+  position: relative;
+  flex-shrink: 0;
 }
 
 /* Navigation Links Container */
@@ -67,6 +68,49 @@
   display: flex;
   align-items: center;
   gap: 28px;
+}
+
+.navbar-profile-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navbar-avatar-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.navbar-avatar-btn:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.navbar-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.navbar-avatar-initials {
+  font-family: var(--font-condensed, 'D-DIN Condensed', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
 }
 
 /* Base Link Styling */
@@ -320,6 +364,10 @@
   .navbar-settings-dropdown .navbar-dropdown-menu {
     right: 0;
     left: auto;
+    text-align: right;
+  }
+
+  .navbar-settings-dropdown .dropdown-item {
     text-align: right;
   }
 }

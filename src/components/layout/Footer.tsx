@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../../contexts/ThemeContext';
+import { OrbitXNeonLogo } from '../NeonLogo';
 import './Footer.css';
 
 export default function Footer() {
-    const { theme } = useTheme();
     const [networkSpeed, setNetworkSpeed] = useState<string>('ONLINE');
 
     useEffect(() => {
@@ -57,11 +56,9 @@ export default function Footer() {
                     {/* Column 1: Brand */}
                     <div className="orbitx-footer__brand-col">
                         <Link to="/" className="orbitx-footer__logo-link" onClick={handleScrollTop} aria-label="Return to OrbitX Home">
-                            <img
-                                src={theme === 'light' ? '/favicon/Logo-Black.png' : '/favicon/Logo-White.png'}
-                                alt="OrbitX"
-                                className="orbitx-footer__logo-img"
-                            />
+                            <span className="orbitx-footer__logo-slot">
+                                <OrbitXNeonLogo />
+                            </span>
                         </Link>
                         <p className="orbitx-footer__philosophy">
                             WHERE CURIOSITY MEETS THE COSMOS

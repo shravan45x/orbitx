@@ -2,9 +2,13 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../../components/layout/Footer';
 import ScrollReveal from '../../components/scroll/ScrollReveal';
+import { useTheme } from '../../contexts/ThemeContext';
 import './About.css';
 
 export default function About() {
+    const { theme } = useTheme();
+    const heroBgSrc = theme === 'light' ? '/About_Hero_Light_bg.png' : '/About_Hero_Dark_bg.png';
+
     useEffect(() => {
         document.title = 'About | OrbitX — Astrophysics & Astronomy Consortium, ZCOER Pune';
         let metaDesc = document.querySelector('meta[name="description"]');
@@ -23,6 +27,14 @@ export default function About() {
         <main className="about-page">
             {/* ───── SECTION A: HERO ───── */}
             <section className="about-section about-hero" aria-labelledby="about-hero-title">
+                <div className="about-hero__bg" aria-hidden="true">
+                    <img
+                        src={heroBgSrc}
+                        alt=""
+                        className="about-hero__bg-img"
+                        loading="eager"
+                    />
+                </div>
                 <div className="about-container about-hero__container">
                     <div className="about-hero__left-col">
                         <ScrollReveal direction="up" delay={0} duration={0.7}>

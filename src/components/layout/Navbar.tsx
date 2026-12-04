@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { useTheme } from '../../contexts/ThemeContext';
+import { useToast } from '../toast/Toast';
+import { OrbitXNeonLogo } from '../NeonLogo';
+import SettingsOverlay from '../settings/SettingsOverlay';
 import StaggeredMenu, { type StaggeredMenuItem, type StaggeredMenuSocialItem } from '../menu/StaggeredMenu';
 import './Navbar.css';
 
@@ -13,29 +15,48 @@ interface NavbarProps {
 export default function Navbar({ currentPath: propPath }: NavbarProps) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [dropdownActive, setDropdownActive] = useState(false);
+    const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+    const [avatarFailed, setAvatarFailed] = useState(false);
 
     const location = useLocation();
-    const { isAuthenticated } = useAuth();
-    const { theme } = useTheme();
+    const navigate = useNavigate();
+    const { showToast } = useToast();
+    const { isAuthenticated, user, profile, logout } = useAuth();
 
-    // Close dropdown when clicking outside of the dropdown container
+    const isOnDashboard =
+        location.pathname === '/user-dashboard' || location.pathname === '/dashboard';
+    const avatarSrc = profile?.avatar || user?.photoURL || '';
+    const firstName = profile?.firstName?.trim() || '';
+    const lastName = profile?.lastName?.trim() || '';
+    const initials = `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase() || 'OX';
+
+    useEffect(() => {
+        setAvatarFailed(false);
+    }, [avatarSrc]);
+
+    // Close dropdowns when clicking outside
     useEffect(() => {
         const handleOutsideClick = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
             if (dropdownActive && !target.closest('.navbar-item-with-dropdown')) {
                 setDropdownActive(false);
             }
+            if (profileMenuOpen && !target.closest('.navbar-profile-menu')) {
+                setProfileMenuOpen(false);
+            }
         };
         document.addEventListener('click', handleOutsideClick);
         return () => {
             document.removeEventListener('click', handleOutsideClick);
         };
-    }, [dropdownActive]);
+    }, [dropdownActive, profileMenuOpen]);
 
     // Close menu when route changes
     useEffect(() => {
         setMenuOpen(false);
         setDropdownActive(false);
+        setProfileMenuOpen(false);
         document.body.style.overflow = '';
     }, [location.pathname, propPath]);
 
@@ -83,6 +104,33 @@ export default function Navbar({ currentPath: propPath }: NavbarProps) {
         closeMenu();
     };
 
+    const handleAvatarClick = () => {
+        if (!isOnDashboard) {
+            closeMenu();
+            navigate('/user-dashboard');
+            return;
+        }
+        setProfileMenuOpen(prev => !prev);
+    };
+
+    const handleOpenSettings = () => {
+        setProfileMenuOpen(false);
+        closeMenu();
+        setIsSettingsOpen(true);
+    };
+
+    const handleLogout = async () => {
+        setProfileMenuOpen(false);
+        closeMenu();
+        try {
+            await logout();
+            showToast('Logged out successfully', 'info');
+            navigate('/login');
+        } catch {
+            showToast('Failed to log out. Please try again.', 'error');
+        }
+    };
+
     const mobileMenuItems: StaggeredMenuItem[] = [
         { label: 'Home', ariaLabel: 'Go to home page', link: '/' },
         { label: 'About', ariaLabel: 'About OrbitX', link: '/about' },
@@ -105,16 +153,14 @@ export default function Navbar({ currentPath: propPath }: NavbarProps) {
     return (
         <nav className="navbar" role="navigation" aria-label="Main Navigation">
             {/* SpaceX-style dimming backdrop overlay */}
-            <div className={`navbar-backdrop-overlay ${dropdownActive ? 'visible' : ''}`} />
+            <div className={`navbar-backdrop-overlay ${dropdownActive || (isOnDashboard && profileMenuOpen) ? 'visible' : ''}`} />
 
             <div className="navbar-container">
                 {/* Left Side: Logo */}
                 <Link to="/" className="navbar-logo-wrapper" onClick={handleLogoClick} aria-label="OrbitX Home">
-                    <img
-                        src={theme === 'light' ? '/favicon/Logo-Black.png' : '/favicon/Logo-White.png'}
-                        alt="OrbitX"
-                        className="navbar-logo-img"
-                    />
+                    <span className="navbar-logo-slot">
+                        <OrbitXNeonLogo />
+                    </span>
                 </Link>
 
                 {/* Hamburger Toggle Button (Visible below 1280px) */}
@@ -181,12 +227,64 @@ export default function Navbar({ currentPath: propPath }: NavbarProps) {
                         </div>
                     </div>
 
-                    {/* Auth / Dashboard section */}
+                    {/* Auth / Profile Avatar section */}
                     <div className="navbar-auth-section">
                         {isAuthenticated ? (
-                            <Link to="/user-dashboard" className="navbar-link" onClick={closeMenu}>
-                                Dashboard
-                            </Link>
+                            <div
+                                className={`navbar-item-with-dropdown navbar-settings-dropdown navbar-profile-menu ${profileMenuOpen ? 'active' : ''}`}
+                                onMouseEnter={() => {
+                                    if (isOnDashboard && window.innerWidth > 1280) setProfileMenuOpen(true);
+                                }}
+                                onMouseLeave={() => {
+                                    if (isOnDashboard && window.innerWidth > 1280) setProfileMenuOpen(false);
+                                }}
+                            >
+                                <button
+                                    type="button"
+                                    className="navbar-avatar-btn"
+                                    onClick={handleAvatarClick}
+                                    aria-label={isOnDashboard ? 'Account menu' : 'Go to dashboard'}
+                                    aria-expanded={isOnDashboard ? profileMenuOpen : undefined}
+                                    aria-haspopup={isOnDashboard ? 'menu' : undefined}
+                                >
+                                    {avatarSrc && !avatarFailed ? (
+                                        <img
+                                            src={avatarSrc}
+                                            alt={firstName || 'User profile'}
+                                            className="navbar-avatar-img"
+                                            referrerPolicy="no-referrer"
+                                            onError={() => setAvatarFailed(true)}
+                                        />
+                                    ) : (
+                                        <span className="navbar-avatar-initials">{initials}</span>
+                                    )}
+                                </button>
+
+                                {isOnDashboard && (
+                                    <div
+                                        className={`navbar-dropdown-menu ${profileMenuOpen ? 'open' : ''}`}
+                                        role="menu"
+                                        aria-label="Account options"
+                                    >
+                                        <button
+                                            type="button"
+                                            className="dropdown-item"
+                                            role="menuitem"
+                                            onClick={handleOpenSettings}
+                                        >
+                                            Settings
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="dropdown-item"
+                                            role="menuitem"
+                                            onClick={handleLogout}
+                                        >
+                                            Logout
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
                         ) : (
                             <Link to="/login" className="navbar-link navbar-login-link" onClick={closeMenu}>
                                 Log In
@@ -210,6 +308,11 @@ export default function Navbar({ currentPath: propPath }: NavbarProps) {
                 accentColor="#7c3aed"
                 isFixed={true}
                 className="navbar-staggered-menu"
+            />
+
+            <SettingsOverlay
+                isOpen={isSettingsOpen}
+                onClose={() => setIsSettingsOpen(false)}
             />
         </nav>
     );

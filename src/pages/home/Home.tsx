@@ -2,13 +2,26 @@ import { Link } from 'react-router-dom';
 import './Home.css';
 import Footer from '../../components/layout/Footer';
 import ScrollReveal from '../../components/scroll/ScrollReveal';
+import AccordionGallery, { type AccordionGalleryItem } from '../../components/gallery/AccordionGallery';
 
 // Authentic OrbitX Archival Assets (High-contrast graphite scientific lithographs)
 import orbitxObservatoryStation from '../../assets/images/archival/orbitx-observatory-station.png';
 import orbitxOpticsBlueprint from '../../assets/images/archival/orbitx-optics-blueprint.png';
 import orbitxPlatePhotometry from '../../assets/images/archival/orbitx-plate-photometry.png';
 import orbitxPlateCorona from '../../assets/images/archival/orbitx-plate-corona.png';
-import orbitxFivePlatesStrip from '../../assets/images/archival/orbitx-five-plates-strip.png';
+import hubblePlateImg from '../../assets/images/archival/raw/hubble.jpg';
+import saturnPlateImg from '../../assets/images/archival/raw/saturn.jpg';
+import blackHolePlateImg from '../../assets/images/celestial-blackhole.jpg';
+import nebulaPlateImg from '../../assets/images/celestial-nebula.jpg';
+import coronaPlateImg from '../../assets/images/archival/raw/corona.jpg';
+
+const ALLIANCE_PLATES: AccordionGalleryItem[] = [
+    { image: hubblePlateImg, label: 'Hubble', alt: 'Hubble Space Telescope orbital plate' },
+    { image: saturnPlateImg, label: 'Saturn', alt: 'Cassini backlit Saturn ring system plate' },
+    { image: blackHolePlateImg, label: 'Accretion', alt: 'Relativistic black hole accretion disk plate' },
+    { image: nebulaPlateImg, label: 'Nebula', alt: 'Deep space emission nebula pillars plate' },
+    { image: coronaPlateImg, label: 'Corona', alt: 'SOHO solar corona emission plate' }
+];
 
 export default function Home() {
     return (
@@ -19,7 +32,7 @@ export default function Home() {
                     <div className="hero__left-col">
                         <ScrollReveal direction="up" duration={0.6}>
                             <p className="hero__micro-quote">
-                                Our synergy’s dedication to the cosmic expanse reflects a deep reverence for observational science, uniting student observatories and astrophysicists across India.
+                                A student-led community at ZCOER, bringing curious minds together to explore astronomy and astrophysics.
                             </p>
                         </ScrollReveal>
 
@@ -35,11 +48,11 @@ export default function Home() {
                         <ScrollReveal direction="up" delay={0.25} duration={0.6}>
                             <div className="hero__sub-block">
                                 <p className="hero__description">
-                                    OrbitX exists somewhere between the two. Every generation looks beyond the horizon. Ours gets to look beyond the sky.
+                                    OrbitX is where curiosity meets the cosmos. We bring students together to explore the universe, understand the science behind it, and discover the wonders of the night sky. Every observation begins with a question. Every question opens a new horizon.
                                 </p>
                                 <div className="hero__ctas">
                                     <Link to="/about" className="hero__cta hero__cta--primary">
-                                        Know More
+                                        Explore OrbitX
                                     </Link>
                                     <Link to="/login" className="hero__cta hero__cta--secondary">
                                         Sign In
@@ -52,12 +65,15 @@ export default function Home() {
                     <div className="hero__right-col">
                         <ScrollReveal direction="up" delay={0.12} duration={0.8}>
                             <div className="hero__triptych-frame">
-                                <img
-                                    src="/hero_section.png"
-                                    alt="OrbitX deep space exploration"
-                                    className="hero__triptych-img"
-                                    loading="eager"
-                                />
+                                <picture>
+                                    <source media="(max-width: 768px)" srcSet="/hero_section_mobile_view.png" />
+                                    <img
+                                        src="/hero_section.png"
+                                        alt="OrbitX deep space exploration"
+                                        className="hero__triptych-img"
+                                        loading="eager"
+                                    />
+                                </picture>
                             </div>
                         </ScrollReveal>
                     </div>
@@ -79,12 +95,12 @@ export default function Home() {
                     <div className="inquiry__content-col">
                         <ScrollReveal direction="up" delay={0.1} duration={0.6}>
                             <div className="inquiry__header">
-                                <span className="inquiry__tag">DISPERSION OF KNOWLEDGE</span>
+                                <span className="inquiry__tag">CURIOSITY IN ACTION</span>
                                 <h2 className="inquiry__title">
                                     “SO, WHAT DO WE DO WITH THE QUESTIONS?”
                                 </h2>
                                 <p className="inquiry__text">
-                                    By democratizing telescope instrumentation, astrophysics radio receivers, and open astronomical data, we empower collegiate observers with world-class observational tools.
+                                    At OrbitX, curiosity moves beyond the classroom. From weekly astronomy quizzes to conversations over Chai and Cosmos, we create opportunities to learn, exchange ideas, and explore the fascinating world of astronomy and astrophysics together. Bring a question, discover a new perspective, and find a reason to look up.
                                 </p>
                             </div>
                         </ScrollReveal>
@@ -143,12 +159,12 @@ export default function Home() {
                     <div className="synergy__body">
                         <div className="synergy__left">
                             <ScrollReveal direction="up" delay={0.1} duration={0.6}>
-                                <span className="synergy__subtag">COMMITTED TO RESEARCH &amp; OUTREACH</span>
+                                <span className="synergy__subtag">A COMMUNITY BUILT ON CURIOSITY</span>
                                 <h3 className="synergy__heading">
                                     “YOU DON'T EXPLORE ALONE.”
                                 </h3>
                                 <p className="synergy__description">
-                                    At OrbitX, research excellence is woven into every chapter of our collective network. We recognize the intrinsic value of student-led discovery and foster it with telescope collimation workshops, astrophysics research, and shared dark-sky excursions.
+                                    The universe is too vast to explore alone. At OrbitX, students come together to share ideas, learn from one another, and discover astronomy beyond the classroom. Through collaborative activities, astronomy discussions, weekly quizzes, and Chai and Cosmos, we make exploration a shared experience.
                                 </p>
                                 <div className="synergy__actions">
                                     <Link to="/members" className="synergy__link">
@@ -188,40 +204,6 @@ export default function Home() {
                             />
                         </div>
                     </ScrollReveal>
-
-                    <div className="happening__events-strip">
-                        <ScrollReveal direction="up" delay={0.16} duration={0.6}>
-                            <article className="happening__mini-card">
-                                <span className="happening__mini-tag">UPCOMING EVENT · APR 18</span>
-                                <h3 className="happening__mini-title">Stargazing Night &amp; Astrophotography Workshop</h3>
-                                <p className="happening__mini-desc">Planetary tracking, telescope collimation, and deep-sky imaging from observatory grounds.</p>
-                            </article>
-                        </ScrollReveal>
-
-                        <ScrollReveal direction="up" delay={0.22} duration={0.6}>
-                            <article className="happening__mini-card">
-                                <span className="happening__mini-tag">FEATURED PROJECT · MARCH 2026</span>
-                                <h3 className="happening__mini-title">Project Antariksh: High-Altitude CanSat</h3>
-                                <p className="happening__mini-desc">Atmospheric sensor payload testing and recovery in coordination with student clubs.</p>
-                            </article>
-                        </ScrollReveal>
-
-                        <ScrollReveal direction="up" delay={0.28} duration={0.6}>
-                            <article className="happening__mini-card">
-                                <span className="happening__mini-tag">RECENT RECAP · VLF RECEIVER</span>
-                                <h3 className="happening__mini-title">Solar Flare Radio Astronomy Session</h3>
-                                <p className="happening__mini-desc">Sudden ionospheric disturbance measurements capturing M-class solar flares.</p>
-                            </article>
-                        </ScrollReveal>
-                    </div>
-
-                    <ScrollReveal direction="up" delay={0.2} duration={0.6}>
-                        <div className="happening__actions">
-                            <Link to="/events" className="happening__cta">
-                                VIEW ALL EVENTS →
-                            </Link>
-                        </div>
-                    </ScrollReveal>
                 </div>
             </section>
 
@@ -242,12 +224,26 @@ export default function Home() {
                     </div>
 
                     <ScrollReveal direction="up" delay={0.15} duration={0.8}>
-                        <div className="alliance__strip-frame">
-                            <img
-                                src={orbitxFivePlatesStrip}
-                                alt="Five authentic archival astronomical plates: Hubble, Saturn, Black Hole Accretion, Emission Nebula, JWST Mirror"
-                                className="alliance__strip-img"
-                                loading="lazy"
+                        <div className="alliance__gallery-wrap">
+                            <AccordionGallery
+                                items={ALLIANCE_PLATES}
+                                defaultIndex={2}
+                                expandRatio={0.52}
+                                trigger="hover"
+                                accentColor="#F3EEE3"
+                                overlayColor="#000000"
+                                textColor="#F3EEE3"
+                                grayscale
+                                showLabels
+                                duration={0.6}
+                                ease="power3.out"
+                                parallax={0.5}
+                                tilt={8}
+                                stagger={0.06}
+                                height={460}
+                                gap={10}
+                                radius={4}
+                                orientation="horizontal"
                             />
                         </div>
                     </ScrollReveal>
@@ -282,6 +278,7 @@ export default function Home() {
                             <div className="spanned-wire-line" aria-hidden="true" />
                             <span className="spanned-wire-word">ALLIANCE</span>
                         </div>
+                        <p className="alliance__coming-soon">COMING SOON</p>
                     </ScrollReveal>
                 </div>
             </section>
